@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dominan (~75%) */
+  --color-canvas: #faf9f5;
+  /* Aksen utama (~20%) */
+  --color-forest: #2d4a36;
+  --color-forest-deep: #1e392a;
+  /* Aksen sekunder (~5%) */
+  --color-sage: #ebf0e6;
+  --color-caramel: #9c6b3e;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+}
+
+/* Frosted glass: blur tipis + bezel 1px yang tajam */
+@utility glass {
+  @apply border border-white/60 bg-white/70 shadow-sm ring-1 ring-forest/10 backdrop-blur-md;
+}
+
+/* Bingkai kaca untuk tombol aksi utama */
+@utility bezel {
+  @apply glass inline-flex rounded-full p-1;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-forest-deep;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] text-forest uppercase;
+}
+
+@utility heading {
+  @apply font-display text-4xl leading-tight font-normal tracking-tight text-balance text-forest-deep sm:text-5xl;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-stone-700 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

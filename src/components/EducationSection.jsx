@@ -1,0 +1,41 @@
+import { Brain, Droplet, Eye, HeartPulse, Leaf, Scale } from 'lucide-react'
+import { avocadoBenefits } from '../data/menuData.js'
+
+const icons = {
+  otak: Brain,
+  kolesterol: Droplet,
+  mata: Eye,
+  'berat-badan': Scale,
+  jantung: HeartPulse,
+}
+
+// TODO (pemilik file): tambahkan sumber rujukan untuk tiap manfaat.
+function EducationSection() {
+  return (
+    <section id="edukasi" className="border-t border-stone-200/80 px-5 py-20 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <p className="eyebrow">Edukasi</p>
+          <h2 className="heading mt-4">Kebaikan dalam sebutir alpukat.</h2>
+          <p className="mt-8 flex gap-3 rounded-2xl bg-sage p-6 text-sm leading-relaxed text-forest-deep">
+            <Leaf className="size-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+            {avocadoBenefits.nutritionNote}
+          </p>
+        </div>
+        <ol className="divide-y divide-stone-200/80 border-y border-stone-200/80">
+          {avocadoBenefits.items.map((benefit) => {
+            const Icon = icons[benefit.id] ?? Leaf
+            return (
+              <li key={benefit.id} className="flex items-center gap-5 py-6">
+                <Icon className="size-6 shrink-0 text-forest" strokeWidth={1.25} aria-hidden="true" />
+                <span className="font-display text-xl text-forest-deep">{benefit.title}</span>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+export default EducationSection
