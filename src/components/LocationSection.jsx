@@ -1,7 +1,10 @@
-import { Clock, MapPin, Navigation, PartyPopper, ShoppingBag } from 'lucide-react'
+import { Clock, MapPin, PartyPopper, ShoppingBag } from 'lucide-react'
 import { buildWhatsAppUrl, umkmInfo } from '../data/menuData.js'
 
-// TODO (pemilik file): embed peta dengan titik yang sudah dicek di lapangan, link ojol.
+const mapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
+  umkmInfo.location,
+)}&t=&z=17&ie=UTF8&iwloc=&output=embed`
+
 function LocationSection() {
   const details = [
     { Icon: MapPin, label: 'Alamat', value: umkmInfo.location, note: umkmInfo.branchNote },
@@ -27,12 +30,16 @@ function LocationSection() {
               </li>
             ))}
           </ul>
-          <span className="bezel mt-8">
-            <a href={umkmInfo.mapsUrl} target="_blank" rel="noreferrer" className="btn-primary">
-              <Navigation className="size-4" aria-hidden="true" />
-              Buka di Google Maps
-            </a>
-          </span>
+          <div className="mt-8 overflow-hidden rounded-2xl border border-stone-200/80 bg-sage/40 shadow-sm">
+            <iframe
+              title={`Peta lokasi ${umkmInfo.location}`}
+              src={mapsEmbedUrl}
+              className="h-64 w-full border-0 sm:h-72"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
 
         <div className="flex flex-col items-start justify-end rounded-3xl bg-sage p-8 sm:p-12">
