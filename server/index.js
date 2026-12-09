@@ -2,7 +2,6 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const dotenv = require("dotenv");
-const { GoogleGenAI } = require("@google/genai");
 
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
@@ -13,19 +12,15 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Inisialisasi Gemini API
-const ai = new GoogleGenAI();
-
 // Data status harian toko
 const storeStatus = {
   isOpen: true,
   stockAvailable: true,
-  dailyNote:
-    "Alpukat mentega segar ready! Buka sampai jam 18.00 WIB di Pintu Sumber USU.",
+  dailyNote: "Alpukat mentega segar ready! Buka sampai jam 18.00 WIB di Pintu Sumber USU.",
   lastUpdated: new Date().toISOString(),
 };
 
-// System Prompt sementara (nanti diganti dari folder /docs milik Dustin)
+// System Prompt sementara
 const POKATBOT_SYSTEM_PROMPT = `
 Kamu adalah PokatBot, asisten virtual ramah untuk UMKM "Es Krim Pokat Kocok Sumber" milik Dewi Sasmita.
 Informasi Penting:
@@ -51,7 +46,7 @@ app.get("/api/status", (req, res) => {
   });
 });
 
-// Endpoint 2: POST /api/chat
+// Endpoint 2: POST /api/chat (via OpenRouter)
 app.post("/api/chat", async (req, res) => {
   try {
     const { message, history } = req.body || {};
@@ -63,32 +58,60 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
-    let contents = [];
-    if (Array.isArray(history) && history.length > 0) {
-      contents = history.map((item) => ({
-        role: item.role === "user" ? "user" : "model",
-        parts: [{ text: item.text }],
-      }));
+    const apiKey = process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({
+        success: false,
+        error: "API Key belum dikonfigurasi di server/.env.",
+      });
     }
 
-    contents.push({
-      role: "user",
-      parts: [{ text: message }],
+    const messages = [{ role: "system", content: POKATBOT_SYSTEM_PROMPT }];
+
+    if (Array.isArray(history) && history.length > 0) {
+      for (const item of history) {
+        if (item && typeof item.text === "string") {
+          messages.push({
+            role: item.role === "user" ? "user" : "assistant",
+            content: item.text,
+          });
+        }
+      }
+    }
+
+    messages.push({ role: "user", content: message });
+
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": "http://localhost:5173",
+        "X-Title": "PokatBot Sumber USU",
+      },
+      body: JSON.stringify({
+        model: "openrouter/free",
+        messages,
+        temperature: 0.4,
+        max_tokens: 300,
+      }),
     });
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash-lite",
-      contents: contents,
-      config: {
-        systemInstruction: POKATBOT_SYSTEM_PROMPT,
-        temperature: 0.4,
-        maxOutputTokens: 300,
-      },
-    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("OpenRouter Error:", data);
+      throw new Error(data?.error?.message || `HTTP Error ${response.status}`);
+    }
+
+    const replyText = data?.choices?.[0]?.message?.content;
+    if (!replyText) {
+      throw new Error("Respons dari OpenRouter kosong.");
+    }
 
     return res.status(200).json({
       success: true,
-      reply: response.text,
+      reply: replyText,
     });
   } catch (error) {
     console.error("Error pada /api/chat:", error);
