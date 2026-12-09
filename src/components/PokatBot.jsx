@@ -5,7 +5,11 @@ import { buildWhatsAppUrl, umkmInfo } from "../data/menuData.js";
 const API_URL = "http://localhost:5000/api/chat";
 const REQUEST_TIMEOUT_MS = 15000;
 
-const QUICK_REPLIES = ["Menu favorit apa?", "Jam buka & lokasi?", "Cara pesan lewat WA?"];
+const QUICK_REPLIES = [
+  "Menu favorit apa?",
+  "Jam buka & lokasi?",
+  "Cara pesan lewat WA?",
+];
 
 const WELCOME_MESSAGE = {
   role: "bot",
@@ -13,7 +17,7 @@ const WELCOME_MESSAGE = {
 };
 
 const FALLBACK_MESSAGE =
-  "Maaf ya, sepertinya PokatBot sedang mengalami gangguan koneksi. 😅 Kamu tetap bisa bertanya atau melakukan pemesanan langsung melalui WhatsApp Pak Sumardi.";
+  "Maaf ya, sepertinya PokatBot sedang mengalami gangguan koneksi. 😅 Kamu tetap bisa bertanya atau melakukan pemesanan langsung melalui WhatsApp Dewi Sasmita.";
 
 function PokatBot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -80,7 +84,10 @@ function PokatBot() {
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
-    const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      REQUEST_TIMEOUT_MS,
+    );
 
     try {
       const response = await fetch(API_URL, {
@@ -101,7 +108,11 @@ function PokatBot() {
 
       const data = await response.json();
 
-      if (!data.success || typeof data.reply !== "string" || !data.reply.trim()) {
+      if (
+        !data.success ||
+        typeof data.reply !== "string" ||
+        !data.reply.trim()
+      ) {
         throw new Error("Respons backend tidak valid.");
       }
 
@@ -166,7 +177,9 @@ function PokatBot() {
               </span>
 
               <div className="min-w-0">
-                <h2 className="truncate font-display text-lg leading-tight">PokatBot</h2>
+                <h2 className="truncate font-display text-lg leading-tight">
+                  PokatBot
+                </h2>
 
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-canvas/75">
                   <span className="size-1.5 rounded-full bg-lime-300" />
@@ -209,7 +222,11 @@ function PokatBot() {
                 >
                   {!isUser && (
                     <span className="mb-1 grid size-8 shrink-0 place-items-center rounded-xl bg-sage text-forest">
-                      <Bot className="size-4" strokeWidth={1.7} aria-hidden="true" />
+                      <Bot
+                        className="size-4"
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
                     </span>
                   )}
 
@@ -220,21 +237,30 @@ function PokatBot() {
                         : "rounded-bl-md border border-forest/5 bg-white text-stone-700"
                     }`}
                   >
-                    {!isUser && <p className="mb-1 text-xs font-semibold text-forest">PokatBot</p>}
+                    {!isUser && (
+                      <p className="mb-1 text-xs font-semibold text-forest">
+                        PokatBot
+                      </p>
+                    )}
 
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.text}</p>
+                    <p className="whitespace-pre-wrap text-sm leading-relaxed">
+                      {message.text}
+                    </p>
 
                     {/* WhatsApp action ketika API gagal */}
                     {message.isError && (
                       <a
                         href={buildWhatsAppUrl(
-                          "Halo Pak Sumardi, saya ingin bertanya tentang Pokat Kocok Es Krim Juara.",
+                          "Halo Dewi Sasmita, saya ingin bertanya tentang Pokat Kocok Es Krim Juara.",
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-3 inline-flex items-center gap-2 rounded-full bg-forest px-3 py-2 text-xs font-semibold text-canvas transition-colors hover:bg-forest-deep"
                       >
-                        <MessageCircle className="size-3.5" aria-hidden="true" />
+                        <MessageCircle
+                          className="size-3.5"
+                          aria-hidden="true"
+                        />
                         Hubungi via WhatsApp
                       </a>
                     )}
@@ -252,7 +278,9 @@ function PokatBot() {
             {/* QUICK REPLIES: hanya muncul sebelum percakapan dimulai */}
             {messages.length === 1 && !isLoading && (
               <div className="ml-10 flex flex-col items-start gap-2">
-                <p className="text-[11px] font-medium text-stone-400">Pertanyaan yang sering ditanyakan:</p>
+                <p className="text-[11px] font-medium text-stone-400">
+                  Pertanyaan yang sering ditanyakan:
+                </p>
 
                 {QUICK_REPLIES.map((question) => (
                   <button
@@ -277,7 +305,9 @@ function PokatBot() {
                 <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-forest/5 bg-white px-4 py-3 shadow-sm">
                   <LoaderCircle className="size-4 animate-spin text-forest" />
 
-                  <span className="text-xs text-stone-500">PokatBot sedang mengetik...</span>
+                  <span className="text-xs text-stone-500">
+                    PokatBot sedang mengetik...
+                  </span>
                 </div>
               </div>
             )}
@@ -315,13 +345,15 @@ function PokatBot() {
 
             {/* WHATSAPP ALTERNATIVE */}
             <a
-              href={buildWhatsAppUrl("Halo Pak Sumardi, saya ingin bertanya tentang Pokat Kocok Es Krim Juara.")}
+              href={buildWhatsAppUrl(
+                "Halo Dewi Sasmita, saya ingin bertanya tentang Pokat Kocok Es Krim Juara.",
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-stone-400 transition-colors hover:text-forest"
             >
               <MessageCircle className="size-3.5" aria-hidden="true" />
-              Ingin pesan langsung? Chat Pak Sumardi via WhatsApp
+              Ingin pesan langsung? Chat Dewi Sasmita via WhatsApp
             </a>
           </footer>
         </section>

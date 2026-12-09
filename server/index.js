@@ -1,10 +1,10 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
-const dotenv = require('dotenv');
-const { GoogleGenAI } = require('@google/genai');
+const express = require("express");
+const cors = require("cors");
+const path = require("path");
+const dotenv = require("dotenv");
+const { GoogleGenAI } = require("@google/genai");
 
-dotenv.config({ path: path.resolve(__dirname, '.env') });
+dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -20,13 +20,14 @@ const ai = new GoogleGenAI();
 const storeStatus = {
   isOpen: true,
   stockAvailable: true,
-  dailyNote: 'Alpukat mentega segar ready! Buka sampai jam 18.00 WIB di Pintu Sumber USU.',
-  lastUpdated: new Date().toISOString()
+  dailyNote:
+    "Alpukat mentega segar ready! Buka sampai jam 18.00 WIB di Pintu Sumber USU.",
+  lastUpdated: new Date().toISOString(),
 };
 
 // System Prompt sementara (nanti diganti dari folder /docs milik Dustin)
 const POKATBOT_SYSTEM_PROMPT = `
-Kamu adalah PokatBot, asisten virtual ramah untuk UMKM "Es Krim Pokat Kocok Sumber" milik Pak Sumardi.
+Kamu adalah PokatBot, asisten virtual ramah untuk UMKM "Es Krim Pokat Kocok Sumber" milik Dewi Sasmita.
 Informasi Penting:
 - Lokasi: Pintu Sumber USU (Universitas Sumatera Utara), Medan.
 - Cabang: TIDAK ADA CABANG di tempat lain. Hanya satu-satunya di Pintu Sumber USU.
@@ -43,57 +44,57 @@ Aturan Menjawab:
 `;
 
 // Endpoint 1: GET /api/status
-app.get('/api/status', (req, res) => {
+app.get("/api/status", (req, res) => {
   res.status(200).json({
     success: true,
-    data: storeStatus
+    data: storeStatus,
   });
 });
 
 // Endpoint 2: POST /api/chat
-app.post('/api/chat', async (req, res) => {
+app.post("/api/chat", async (req, res) => {
   try {
     const { message, history } = req.body || {};
 
-    if (!message || typeof message !== 'string') {
+    if (!message || typeof message !== "string") {
       return res.status(400).json({
         success: false,
-        error: 'Pesan (message) wajib diisi dan harus berupa teks.'
+        error: "Pesan (message) wajib diisi dan harus berupa teks.",
       });
     }
 
     let contents = [];
     if (Array.isArray(history) && history.length > 0) {
       contents = history.map((item) => ({
-        role: item.role === 'user' ? 'user' : 'model',
-        parts: [{ text: item.text }]
+        role: item.role === "user" ? "user" : "model",
+        parts: [{ text: item.text }],
       }));
     }
 
     contents.push({
-      role: 'user',
-      parts: [{ text: message }]
+      role: "user",
+      parts: [{ text: message }],
     });
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash-lite',
+      model: "gemini-3.5-flash-lite",
       contents: contents,
       config: {
         systemInstruction: POKATBOT_SYSTEM_PROMPT,
         temperature: 0.4,
-        maxOutputTokens: 300
-      }
+        maxOutputTokens: 300,
+      },
     });
 
     return res.status(200).json({
       success: true,
-      reply: response.text
+      reply: response.text,
     });
   } catch (error) {
-    console.error('Error pada /api/chat:', error);
+    console.error("Error pada /api/chat:", error);
     return res.status(500).json({
       success: false,
-      error: 'Maaf, PokatBot sedang gangguan sebentar. Silakan coba lagi.'
+      error: "Maaf, PokatBot sedang gangguan sebentar. Silakan coba lagi.",
     });
   }
 });
