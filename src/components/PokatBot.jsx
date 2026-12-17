@@ -2,7 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import { Bot, MessageCircle, X, Send, User, LoaderCircle } from "lucide-react";
 import { buildWhatsAppUrl, umkmInfo } from "../data/menuData.js";
 
-const API_URL = "http://localhost:5000/api/chat";
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000/api/chat" : "/api/chat");
 const REQUEST_TIMEOUT_MS = 15000;
 
 const QUICK_REPLIES = [
