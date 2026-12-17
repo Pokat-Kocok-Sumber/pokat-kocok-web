@@ -121,7 +121,7 @@ app.post("/api/chat", async (req, res) => {
         model: "openrouter/free",
         messages,
         temperature: 0.4,
-        max_tokens: 300,
+        max_tokens: 1000,
       }),
     });
 
@@ -131,7 +131,7 @@ app.post("/api/chat", async (req, res) => {
       console.error("OpenRouter Error:", data);
       throw new Error(data?.error?.message || `HTTP Error ${response.status}`);
     }
-
+console.log("Raw OpenRouter Response:", JSON.stringify(data, null, 2));
     const replyText = data?.choices?.[0]?.message?.content;
     if (!replyText) {
       throw new Error("Respons dari OpenRouter kosong.");
