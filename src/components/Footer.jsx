@@ -11,7 +11,13 @@ function Footer() {
   return (
     <footer className="border-t border-stone-200/80 px-5 pt-20">
       <div className="mx-auto max-w-6xl">
-        <p className="eyebrow">{umkmInfo.subtitle}</p>
+        <img
+          src="/images/logo-pokat-kocok-sumber.jpg"
+          alt="Logo Pokat Kocok Sumber Es Krim"
+          className="w-44 rounded-3xl ring-1 ring-stone-200 sm:w-52"
+          loading="lazy"
+        />
+        <p className="eyebrow mt-8">{umkmInfo.subtitle}</p>
         <p className="heading mt-4 max-w-2xl">{umkmInfo.name}</p>
 
         <div className="mt-14 grid gap-10 border-t border-stone-200/80 pt-10 text-sm sm:grid-cols-2 lg:grid-cols-4">

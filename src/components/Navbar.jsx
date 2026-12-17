@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Leaf, Menu, MessageCircle, X } from 'lucide-react'
+import { Menu, MessageCircle, X } from 'lucide-react'
 import { buildWhatsAppUrl, navLinks, umkmInfo } from '../data/menuData.js'
 
 function Navbar() {
@@ -17,9 +17,11 @@ function Navbar() {
           className="glass flex h-16 items-center justify-between gap-3 rounded-full pr-2 pl-3"
         >
           <a href="#beranda" onClick={closeMenu} className="flex min-w-0 items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sage text-forest">
-              <Leaf className="size-5" strokeWidth={1.5} aria-hidden="true" />
-            </span>
+            <img
+              src="/images/logo-mark.png"
+              alt="Logo Pokat Kocok Sumber"
+              className="size-11 shrink-0 rounded-full object-cover ring-1 ring-stone-200"
+            />
             <span className="min-w-0 leading-tight">
               <span className="block truncate font-display text-sm text-forest-deep sm:text-base">
                 {umkmInfo.name}
