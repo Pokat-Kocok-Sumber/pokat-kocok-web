@@ -121,7 +121,7 @@ app.post("/api/chat", async (req, res) => {
         model: "openrouter/free",
         messages,
         temperature: 0.4,
-        max_tokens: 1000,
+        max_tokens: 600,
       }),
     });
 
