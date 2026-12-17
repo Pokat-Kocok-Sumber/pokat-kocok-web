@@ -5,13 +5,12 @@ export const umkmInfo = {
   subtitle: "Sumber USU",
   owner: {
     name: "Dewi Sasmita",
-    age: null,
-    label: "Dewi Sasmita (x Tahun)",
+    age: 41,
+    label: "Dewi Sasmita (41 Tahun)",
   },
   businessAge: "±2 tahun",
   location: "Pintu Sumber USU, Medan",
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Pintu+Sumber+USU+Medan",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Pintu+Sumber+USU+Medan",
   branchNote: "Tidak Ada Cabang",
   openingHours: "Senin - Jumat | 10.00 - 18.00 WIB",
   whatsapp: {
@@ -89,8 +88,7 @@ export const avocadoBenefits = {
     { id: "berat-badan", title: "Membantu Menurunkan Berat Badan" },
     { id: "jantung", title: "Baik Bagi Kesehatan Jantung" },
   ],
-  nutritionNote:
-    "Alpukat juga kaya Potasium dan Vitamin K untuk kesehatan tulang serta daya tahan tubuh mahasiswa.",
+  nutritionNote: "Alpukat juga kaya Potasium dan Vitamin K untuk kesehatan tulang serta daya tahan tubuh mahasiswa.",
 };
 
 export const navLinks = [
