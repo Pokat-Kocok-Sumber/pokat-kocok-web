@@ -91,7 +91,11 @@ export default async function handler(req, res) {
           { role: "user", content: message.trim().slice(0, 1000) },
         ],
         temperature: 0.4,
-        max_tokens: 600,
+        max_tokens: 1200,
+        reasoning: {
+          enabled: false,
+          exclude: true,
+        },
       }),
     });
 
@@ -105,9 +109,18 @@ export default async function handler(req, res) {
       });
     }
 
-    const reply = data?.choices?.[0]?.message?.content;
+    const content = data?.choices?.[0]?.message?.content;
+    const reply = Array.isArray(content)
+      ? content
+          .map((part) => (typeof part?.text === "string" ? part.text : ""))
+          .join("")
+      : content;
     if (typeof reply !== "string" || !reply.trim()) {
-      console.error("Respons OpenRouter tidak memiliki teks balasan.");
+      console.error("Respons OpenRouter tidak memiliki teks balasan.", {
+        model: data?.model,
+        finishReason: data?.choices?.[0]?.finish_reason,
+        usage: data?.usage,
+      });
       return res.status(502).json({
         success: false,
         error: "PokatBot sedang gangguan sebentar. Silakan coba lagi.",
